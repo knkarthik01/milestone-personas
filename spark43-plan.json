@@ -1,0 +1,23 @@
+{
+  "intent": "Measure whether Rust improves Spark 4.3 SQL length over both stock and optimized Java.",
+  "boundary": "Read-only source inventory and isolated local SQL benchmark. No cluster changes or inferred production gains.",
+  "personas": {
+    "Spark maintainer": "Does this preserve original semantics including malformed bytes?",
+    "Runtime engineer": "Is the selected class loaded and is the native boundary bounded?",
+    "Performance engineer": "Do the raw trials justify any improvement over both baselines?"
+  },
+  "steps": [
+    {
+      "title": "Inventory and scope",
+      "exit": "Verify the pinned archive, inventory and narrow patch."
+    },
+    {
+      "title": "Build and compare outputs",
+      "exit": "Compile Rust and Java, verify class loading and match parity digests and SQL sums."
+    },
+    {
+      "title": "Evaluate performance",
+      "exit": "Review every fork and workload including regressions and decide whether a larger pilot is justified."
+    }
+  ]
+}
