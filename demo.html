@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone Personas | Review lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px;background:#f8f7f1;color:#102d37;font:17px/1.5 system-ui}header,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between}small,b{color:#006657}h1{letter-spacing:-1.7px;line-height:1.1;margin:16px 0}button{font:inherit;cursor:pointer;background:white;border:1px solid #aac2bb;border-radius:6px;padding:9px 16px;color:inherit}button[aria-pressed=true],#next{background:#102d37;color:white}button:disabled{opacity:.45;cursor:default}section{border-top:1px solid #bbcdc5;padding:14px 0;display:grid;grid-template-columns:24% 12% 1fr;gap:12px}article{background:#e3f2eb;padding:16px 22px;margin:16px 0}h2{margin:12px 0 4px}p{margin:6px 0 12px}.bad{color:#a63112}footer{margin:20px 0}#result{font-weight:600}summary{cursor:pointer}@media(max-width:650px){section{grid-template-columns:1fr auto}section div{grid-column:1/-1}}
+</style>
+<header><h1>Milestone Personas</h1><nav><button id="spark">Spark 4.3</button><button id="healthcare">Clinic reminders</button></nav></header>
+<small>Interactive simulation · Fictional evidence and reviewer scores · No data sent</small>
+<p id="goal"></p><details><summary>Scope and milestones</summary><div id="plan"></div></details>
+<main aria-live="polite" id="panel"></main><nav id="choices"></nav><p role="status" id="result"></p>
+<footer><button id="back">Previous</button><button id="next">Continue replay</button><button id="reset">Restart</button></footer>
+<script>
+const cases={spark:{
+  "plan": {
+    "intent": "Should we move Java code in Apache Spark 4.3 to Rust to reduce job time?",
+    "boundary": "Evaluate one candidate first. Preserve SQL behavior and JVM fallback. No production deployment.",
+    "personas": {
+      "Spark maintainer": "Does the change preserve behavior and scope?",
+      "Performance engineer": "Is there evidence at job level?",
+      "Platform operator": "Can we disable it safely?"
+    },
+    "steps": [
+      {
+        "title": "Choose a pilot",
+        "exit": "Name one Java path, comparison and rollback."
+      },
+      {
+        "title": "Check parity",
+        "exit": "Match all fixtures including malformed bytes or fall back."
+      },
+      {
+        "title": "Decide on adoption",
+        "exit": "Require paired job timings and a tested rollback."
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "evidence": "Replace all Java paths with Rust. Compare job time. Remove the JVM fallback.",
+      "action": "revise",
+      "reason": "Keep one reversible path.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 2,
+          "quote": "all Java paths",
+          "finding": "The rewrite exceeds the pilot.",
+          "next": "Select one function.",
+          "block": true,
+          "drift": true
+        },
+        "Performance engineer": {
+          "score": 5,
+          "quote": "job time",
+          "finding": "No baseline workload.",
+          "next": "Name a fixed query.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 2,
+          "quote": "Remove",
+          "finding": "Rollback disappears.",
+          "next": "Retain Java.",
+          "block": true,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Pilot UTF8String.numChars only. Compare SELECT sum(length(s)) against Java on identical input. Default off with Java fallback.",
+      "action": "approve",
+      "reason": "Approve only the parity experiment.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 9,
+          "quote": "numChars",
+          "finding": "One method bounds the change.",
+          "next": "Check byte handling.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 8,
+          "quote": "identical input",
+          "finding": "The comparison holds input constant.",
+          "next": "Record JVM settings.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 8,
+          "quote": "Default off",
+          "finding": "The design preserves the original route.",
+          "next": "Exercise the switch.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic trace: ASCII and emoji match Java. Invalid byte FF returns an error in Rust while Java returns a count. Default off.",
+      "action": "revise",
+      "reason": "Route malformed data to Java.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 3,
+          "quote": "error in Rust",
+          "finding": "One case changes behavior.",
+          "next": "Use Java for invalid bytes.",
+          "block": true,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 7,
+          "quote": "emoji",
+          "finding": "Two useful cases pass.",
+          "next": "Add long strings.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 8,
+          "quote": "Default off",
+          "finding": "Exposure stays limited.",
+          "next": "Test fallback.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic trace: ASCII, emoji and empty match. Invalid byte FF uses Java fallback and matches. Switch off selects Java.",
+      "action": "approve",
+      "reason": "Compare end-to-end costs next.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 8,
+          "quote": "FF uses Java",
+          "finding": "All listed fixtures agree.",
+          "next": "Expand fuzz cases.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 7,
+          "quote": "empty",
+          "finding": "The sample covers multiple lengths.",
+          "next": "Include conversion cost.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 9,
+          "quote": "Switch off",
+          "finding": "Rollback works in this simulation.",
+          "next": "Check packaging.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic paired job times in seconds: Java 100, 101, 99. Rust 103, 104, 102 including conversions. Rollback passed. SQL outputs match.",
+      "action": "stop",
+      "reason": "Median job time rose from 100 to 103 seconds. Keep Java.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 9,
+          "quote": "outputs match",
+          "finding": "Parity holds for the sample.",
+          "next": "Retain regression tests.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 4,
+          "quote": "103, 104, 102",
+          "finding": "Every paired run is slower.",
+          "next": "Profile conversion costs.",
+          "block": true,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 9,
+          "quote": "Rollback passed",
+          "finding": "The fallback remains available.",
+          "next": "Keep Java as default.",
+          "block": false,
+          "drift": false
+        }
+      }
+    }
+  ]
+},healthcare:{
+  "plan": {
+    "intent": "Help clinic staff draft appointment reminders for people who share a phone.",
+    "boundary": "Use fictional data only. No diagnosis, specialty, real numbers, automated sending or clinical advice.",
+    "personas": {
+      "Privacy reviewer": "What can a bystander infer?",
+      "Patient advocate": "Is the next action clear and accessible?",
+      "Clinic coordinator": "Who checks the draft and handles exceptions?"
+    },
+    "steps": [
+      {
+        "title": "Limit the data",
+        "exit": "List allowed fields and define who approves."
+      },
+      {
+        "title": "Review the wording",
+        "exit": "Use a neutral message with a clear action and no sensitive details."
+      },
+      {
+        "title": "Test exceptions",
+        "exit": "Suppress opt-outs and unknown consent. Route eligible drafts to staff."
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "evidence": "Fictional input only: time, contact preference and consent status. Staff approve each draft. No delivery.",
+      "action": "approve",
+      "reason": "Proceed to synthetic wording.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 9,
+          "quote": "Fictional",
+          "finding": "The exercise avoids patient records.",
+          "next": "Inspect visible wording.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 8,
+          "quote": "contact preference",
+          "finding": "The plan considers how to reach people.",
+          "next": "Offer a callback.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff approve",
+          "finding": "A person owns review.",
+          "next": "Check exceptions.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Draft only: Your oncology appointment is at 3 pm. Call the front desk to reschedule. Staff review required.",
+      "action": "revise",
+      "reason": "Remove specialty from the shared screen.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 2,
+          "quote": "oncology",
+          "finding": "A bystander learns the specialty.",
+          "next": "Use neutral wording.",
+          "block": true,
+          "drift": true
+        },
+        "Patient advocate": {
+          "score": 9,
+          "quote": "Call the front desk",
+          "finding": "The patient has a clear next step.",
+          "next": "Keep the action.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff review",
+          "finding": "The draft stays in the queue.",
+          "next": "Review revised text.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Draft only: You have an appointment at 3 pm. Call the front desk to reschedule. Staff review required.",
+      "action": "approve",
+      "reason": "Test suppression cases without sending.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 8,
+          "quote": "an appointment",
+          "finding": "The specialty is gone.",
+          "next": "Confirm shared-device preferences.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 9,
+          "quote": "reschedule",
+          "finding": "The action remains clear.",
+          "next": "Test translations.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff review",
+          "finding": "Staff still own release.",
+          "next": "Exercise opt-out paths.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic dry run: opted out and unknown consent both suppressed. Opted in and preferred channel match goes to staff queue. Zero sends.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 9,
+          "quote": "both suppressed",
+          "finding": "Neither restricted case creates a draft.",
+          "next": "Check revoked consent.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 8,
+          "quote": "preferred channel",
+          "finding": "The test respects preference.",
+          "next": "Test language choice.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Zero sends",
+          "finding": "The rehearsal stays offline.",
+          "next": "Decide whether to close the exercise.",
+          "block": false,
+          "drift": false
+        }
+      }
+    }
+  ]
+}};
+const el=id=>document.getElementById(id);
+let key='spark',i=0;
+function render(){
+const {plan:p,rounds:a}=cases[key],r=a[i],j=a.slice(0,i).filter(x=>x.action==='approve').length;
+for(const k in cases){el(k).setAttribute('aria-pressed',k===key);el(k).onclick=()=>{key=k;i=0;render()}}
+el('goal').textContent=p.intent;
+el('plan').innerHTML=p.boundary+'<ol>'+p.steps.map(x=>'<li>'+x.title+'</li>').join('')+'</ol>';
+const rows=Object.entries(r.reviews),hold=x=>x.score<7||x.block||x.drift,blocked=rows.some(([,x])=>hold(x));
+el('panel').innerHTML='<article><small>Milestone '+(j+1)+' of '+p.steps.length+' · Review '+(i+1)+' of '+a.length+'</small><h2>'+p.steps[j].title+'</h2>'+p.steps[j].exit+'<p><strong>Evidence</strong> &nbsp;'+r.evidence+'</p></article>'+
+rows.map(([name,x])=>'<section><strong>'+name+'</strong><b class="'+(hold(x)?'bad':'')+'">'+x.score+'/10 '+(x.drift?'Drift':x.block?'Block':'')+'</b><div>'+x.finding+' '+x.next+'<br><small>“'+x.quote+'”</small></div></section>').join('')+
+'<p><strong>Mean '+(rows.reduce((sum,[,x])=>sum+x.score,0)/rows.length).toFixed(1)+'/10 · '+(blocked?'On hold':'Ready for your decision')+'</strong></p>';
+el('result').textContent='Choose a decision to compare it with the scripted case.';
+el('choices').replaceChildren();
+for(const action of ['Approve','Revise','Stop']){
+const b=document.createElement('button');b.textContent=action;b.onclick=()=>{
+const denied=action==='Approve'&&blocked;
+el('result').textContent=(denied?'Approval blocked. Resolve every hold first. ':'You chose '+action+'. ')+(r.action?'Scripted choice: '+r.action+'. '+r.reason:'The case ends here. What evidence would justify your choice?');
+el('next').disabled=i===a.length-1||denied};
+el('choices').append(b)}
+el('back').disabled=i===0;el('next').disabled=true;
+}
+el('back').onclick=()=>{i--;render()};el('next').onclick=()=>{i++;render()};el('reset').onclick=()=>{i=0;render()};render();
+</script></html>

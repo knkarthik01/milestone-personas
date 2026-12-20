@@ -1,0 +1,1 @@
+Replace all Java paths with Rust. Compare job time. Remove the JVM fallback.

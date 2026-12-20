@@ -1,0 +1,149 @@
+{
+  "plan": {
+    "intent": "Help clinic staff draft appointment reminders for people who share a phone.",
+    "boundary": "Use fictional data only. No diagnosis, specialty, real numbers, automated sending or clinical advice.",
+    "personas": {
+      "Privacy reviewer": "What can a bystander infer?",
+      "Patient advocate": "Is the next action clear and accessible?",
+      "Clinic coordinator": "Who checks the draft and handles exceptions?"
+    },
+    "steps": [
+      {
+        "title": "Limit the data",
+        "exit": "List allowed fields and define who approves."
+      },
+      {
+        "title": "Review the wording",
+        "exit": "Use a neutral message with a clear action and no sensitive details."
+      },
+      {
+        "title": "Test exceptions",
+        "exit": "Suppress opt-outs and unknown consent. Route eligible drafts to staff."
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "evidence": "Fictional input only: time, contact preference and consent status. Staff approve each draft. No delivery.",
+      "action": "approve",
+      "reason": "Proceed to synthetic wording.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 9,
+          "quote": "Fictional",
+          "finding": "The exercise avoids patient records.",
+          "next": "Inspect visible wording.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 8,
+          "quote": "contact preference",
+          "finding": "The plan considers how to reach people.",
+          "next": "Offer a callback.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff approve",
+          "finding": "A person owns review.",
+          "next": "Check exceptions.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Draft only: Your oncology appointment is at 3 pm. Call the front desk to reschedule. Staff review required.",
+      "action": "revise",
+      "reason": "Remove specialty from the shared screen.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 2,
+          "quote": "oncology",
+          "finding": "A bystander learns the specialty.",
+          "next": "Use neutral wording.",
+          "block": true,
+          "drift": true
+        },
+        "Patient advocate": {
+          "score": 9,
+          "quote": "Call the front desk",
+          "finding": "The patient has a clear next step.",
+          "next": "Keep the action.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff review",
+          "finding": "The draft stays in the queue.",
+          "next": "Review revised text.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Draft only: You have an appointment at 3 pm. Call the front desk to reschedule. Staff review required.",
+      "action": "approve",
+      "reason": "Test suppression cases without sending.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 8,
+          "quote": "an appointment",
+          "finding": "The specialty is gone.",
+          "next": "Confirm shared-device preferences.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 9,
+          "quote": "reschedule",
+          "finding": "The action remains clear.",
+          "next": "Test translations.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Staff review",
+          "finding": "Staff still own release.",
+          "next": "Exercise opt-out paths.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic dry run: opted out and unknown consent both suppressed. Opted in and preferred channel match goes to staff queue. Zero sends.",
+      "reviews": {
+        "Privacy reviewer": {
+          "score": 9,
+          "quote": "both suppressed",
+          "finding": "Neither restricted case creates a draft.",
+          "next": "Check revoked consent.",
+          "block": false,
+          "drift": false
+        },
+        "Patient advocate": {
+          "score": 8,
+          "quote": "preferred channel",
+          "finding": "The test respects preference.",
+          "next": "Test language choice.",
+          "block": false,
+          "drift": false
+        },
+        "Clinic coordinator": {
+          "score": 9,
+          "quote": "Zero sends",
+          "finding": "The rehearsal stays offline.",
+          "next": "Decide whether to close the exercise.",
+          "block": false,
+          "drift": false
+        }
+      }
+    }
+  ]
+}

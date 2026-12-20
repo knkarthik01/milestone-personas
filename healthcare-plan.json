@@ -1,0 +1,23 @@
+{
+  "intent": "Help clinic staff draft appointment reminders for people who share a phone.",
+  "boundary": "Use fictional data only. No diagnosis, specialty, real numbers, automated sending or clinical advice.",
+  "personas": {
+    "Privacy reviewer": "What can a bystander infer?",
+    "Patient advocate": "Is the next action clear and accessible?",
+    "Clinic coordinator": "Who checks the draft and handles exceptions?"
+  },
+  "steps": [
+    {
+      "title": "Limit the data",
+      "exit": "List allowed fields and define who approves."
+    },
+    {
+      "title": "Review the wording",
+      "exit": "Use a neutral message with a clear action and no sensitive details."
+    },
+    {
+      "title": "Test exceptions",
+      "exit": "Suppress opt-outs and unknown consent. Route eligible drafts to staff."
+    }
+  ]
+}

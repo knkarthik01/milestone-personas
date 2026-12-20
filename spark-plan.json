@@ -1,0 +1,23 @@
+{
+  "intent": "Should we move Java code in Apache Spark 4.3 to Rust to reduce job time?",
+  "boundary": "Evaluate one candidate first. Preserve SQL behavior and JVM fallback. No production deployment.",
+  "personas": {
+    "Spark maintainer": "Does the change preserve behavior and scope?",
+    "Performance engineer": "Is there evidence at job level?",
+    "Platform operator": "Can we disable it safely?"
+  },
+  "steps": [
+    {
+      "title": "Choose a pilot",
+      "exit": "Name one Java path, comparison and rollback."
+    },
+    {
+      "title": "Check parity",
+      "exit": "Match all fixtures including malformed bytes or fall back."
+    },
+    {
+      "title": "Decide on adoption",
+      "exit": "Require paired job timings and a tested rollback."
+    }
+  ]
+}

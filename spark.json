@@ -1,0 +1,182 @@
+{
+  "plan": {
+    "intent": "Should we move Java code in Apache Spark 4.3 to Rust to reduce job time?",
+    "boundary": "Evaluate one candidate first. Preserve SQL behavior and JVM fallback. No production deployment.",
+    "personas": {
+      "Spark maintainer": "Does the change preserve behavior and scope?",
+      "Performance engineer": "Is there evidence at job level?",
+      "Platform operator": "Can we disable it safely?"
+    },
+    "steps": [
+      {
+        "title": "Choose a pilot",
+        "exit": "Name one Java path, comparison and rollback."
+      },
+      {
+        "title": "Check parity",
+        "exit": "Match all fixtures including malformed bytes or fall back."
+      },
+      {
+        "title": "Decide on adoption",
+        "exit": "Require paired job timings and a tested rollback."
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "evidence": "Replace all Java paths with Rust. Compare job time. Remove the JVM fallback.",
+      "action": "revise",
+      "reason": "Keep one reversible path.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 2,
+          "quote": "all Java paths",
+          "finding": "The rewrite exceeds the pilot.",
+          "next": "Select one function.",
+          "block": true,
+          "drift": true
+        },
+        "Performance engineer": {
+          "score": 5,
+          "quote": "job time",
+          "finding": "No baseline workload.",
+          "next": "Name a fixed query.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 2,
+          "quote": "Remove",
+          "finding": "Rollback disappears.",
+          "next": "Retain Java.",
+          "block": true,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Pilot UTF8String.numChars only. Compare SELECT sum(length(s)) against Java on identical input. Default off with Java fallback.",
+      "action": "approve",
+      "reason": "Approve only the parity experiment.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 9,
+          "quote": "numChars",
+          "finding": "One method bounds the change.",
+          "next": "Check byte handling.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 8,
+          "quote": "identical input",
+          "finding": "The comparison holds input constant.",
+          "next": "Record JVM settings.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 8,
+          "quote": "Default off",
+          "finding": "The design preserves the original route.",
+          "next": "Exercise the switch.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic trace: ASCII and emoji match Java. Invalid byte FF returns an error in Rust while Java returns a count. Default off.",
+      "action": "revise",
+      "reason": "Route malformed data to Java.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 3,
+          "quote": "error in Rust",
+          "finding": "One case changes behavior.",
+          "next": "Use Java for invalid bytes.",
+          "block": true,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 7,
+          "quote": "emoji",
+          "finding": "Two useful cases pass.",
+          "next": "Add long strings.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 8,
+          "quote": "Default off",
+          "finding": "Exposure stays limited.",
+          "next": "Test fallback.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic trace: ASCII, emoji and empty match. Invalid byte FF uses Java fallback and matches. Switch off selects Java.",
+      "action": "approve",
+      "reason": "Compare end-to-end costs next.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 8,
+          "quote": "FF uses Java",
+          "finding": "All listed fixtures agree.",
+          "next": "Expand fuzz cases.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 7,
+          "quote": "empty",
+          "finding": "The sample covers multiple lengths.",
+          "next": "Include conversion cost.",
+          "block": false,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 9,
+          "quote": "Switch off",
+          "finding": "Rollback works in this simulation.",
+          "next": "Check packaging.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Synthetic paired job times in seconds: Java 100, 101, 99. Rust 103, 104, 102 including conversions. Rollback passed. SQL outputs match.",
+      "action": "stop",
+      "reason": "Median job time rose from 100 to 103 seconds. Keep Java.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 9,
+          "quote": "outputs match",
+          "finding": "Parity holds for the sample.",
+          "next": "Retain regression tests.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 4,
+          "quote": "103, 104, 102",
+          "finding": "Every paired run is slower.",
+          "next": "Profile conversion costs.",
+          "block": true,
+          "drift": false
+        },
+        "Platform operator": {
+          "score": 9,
+          "quote": "Rollback passed",
+          "finding": "The fallback remains available.",
+          "next": "Keep Java as default.",
+          "block": false,
+          "drift": false
+        }
+      }
+    }
+  ]
+}

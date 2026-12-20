@@ -1,0 +1,7 @@
+__pycache__/
+.env*
+run*.json*
+evidence*.txt
+plan.json
+*.lock
+*.tmp
