@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision desk · Milestone Personas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:4vw 24px;color:#162e40;background:#f5f5ef;font:16px/1.48 system-ui}
+small,legend{font-weight:700;color:#146357;letter-spacing:.06em}h1{font: bold clamp(30px,4.5vw,52px)/1.08 Georgia;margin:14px 0 22px;max-width:850px}
+nav,footer{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #b6c6c4;border-radius:6px;padding:9px 12px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#126657}button[aria-pressed=true],#save{background:#145f54;color:white}
+main{display:grid;grid-template-columns:4fr 5fr;gap:20px}section{background:white;border:1px solid #dce2df;border-radius:12px;padding:22px}
+h2{font-size:19px;margin:0 0 16px}p{margin:7px 0 15px}label{display:block;font-size:15px;font-weight:600}input,textarea,select{display:block;width:100%;margin:5px 0 13px;font-weight:400}article{border-top:1px solid #dde4e2;padding:12px 0}article p{margin:4px 0}strong{color:#126657}.hold{color:#963a17}
+#out{background:#f0f5f5;padding:12px 16px;border-radius:6px;font-weight:600}#limit,aside{font-size:14px;color:#445965}button:disabled{opacity:.5;cursor:default}
+@media(max-width:720px){main{grid-template-columns:1fr}body{padding:20px 14px}section{padding:16px}}
+</style>
+<small>MILESTONE PERSONAS &nbsp; / &nbsp; DECISION DESK</small>
+<nav id="tabs" aria-label="Choose a scenario"></nav>
+<h1 id="goal"></h1><p id="limit"></p>
+<main><section><h2>1 &nbsp; Check the proposal</h2><div id="inputs"></div>
+<footer><button id="fix">Try a revision</button><button id="reset">Reset example</button></footer>
+<aside id="hint"></aside></section>
+<section><h2>2 &nbsp; Inspect the evidence</h2><div id="readout" aria-live="polite"></div>
+<h2>3 &nbsp; Record your call</h2>
+<label>Next action<select id="choice"><option value="">Choose…</option><option>Request revision</option><option>Stop here</option><option>Advance to the next check</option></select></label>
+<label>Your reason<textarea id="reason" placeholder="Which evidence changed your mind?" rows="2"></textarea></label>
+<button id="save" disabled>Save decision note</button> <button id="plan">Get CLI plan</button>
+</section></main>
+<p><aside>Offline worksheet · Fictional starting values. Checks use arithmetic and fixed rules. No model, uploads or automatic actions. Changes clear the decision. Save your note before switching cases. Keep downloads private.</aside>
+<script id="rules">
+const cases = [
+ {name:"Cloud costs",goal:"Should we switch the nightly job to cheaper workers?",
+ limit:"Compare two pilots with the same workload and observation window. No infrastructure changes. Costs include retries.",
+ labels:["Current spend ($)","Current successful jobs","Pilot spend ($)","Pilot successful jobs","Pilot jobs finishing late","Allowed late jobs"],
+ base:[1000,100,800,100,4,0],fix:[1000,100,880,100,0,0],
+ roles:["Cost analyst","Report reader","Platform owner"],
+ questions:["Does cost per success fall, including retries?","Is the count of late reports within budget?","Did the pilot deliver at least as many successful jobs?"],
+ next:"Replicate on a peak day and verify output parity and rollback before proposing rollout.",
+ hint:"The revision spends $80 more to eliminate late reports. Try dropping pilot successes to 75. What happens to cost per success?",
+ calc:([a,b,c,d,e,f])=>{
+ if(!b||!d||e>d||f>d)throw Error("Enter positive success counts. Late counts and budget cannot exceed pilot successes.");
+ return [[c/d<a/b,"Cost per success: $"+(a/b).toFixed(2)+" → $"+(c/d).toFixed(2)+".","Check retries and idle costs."],
+ [e<=f,e+" late out of "+d+" delivered. Limit: "+f+".","Retest with capacity reserved near the deadline."],
+ [d>=b,d+" successful jobs versus "+b+" before.","Reconcile missing outputs."]]}},
+ {name:"Invoice review",goal:"Should this supplier invoice go to the payment queue?",
+ limit:"One purchase order, one currency. Compare gross amounts in whole dollars. No tax adjustments, partial receipts or payment execution.",
+ labels:["Order limit ($)","Previously billed against order ($)","New invoice ($)","Value received to date ($)","Prior matches for supplier + invoice ID"],
+ base:[12000,7000,4000,9500,0],fix:[12000,7000,2500,9500,0],
+ roles:["Buyer","Receiving team","Accounts payable"],
+ questions:["Is cumulative billing within the order?","Does received value cover total billing?","Is the supplier and invoice ID pair new?"],
+ next:"Ask a second person to verify the original order, receipt and invoice IDs before routing.",
+ hint:"The example revision bills only the received portion. Set prior matches to 1 to see why an amount match alone is insufficient.",
+ calc:([a,b,c,d,e])=>{
+ if(!a||!c)throw Error("Order and new invoice must be positive.");
+ return [[b+c<=a,"Cumulative billing $"+(b+c)+" against $"+a+" ordered.","Reconcile the order limit."],
+ [b+c<=d,"Received $"+d+". Uncovered billing: $"+Math.max(0,b+c-d)+".","Obtain a receipt or corrected invoice."],
+ [!e,e+" prior matches on supplier and invoice ID.","Compare original documents before routing."]]}},
+ {name:"Campaign claims",goal:"Can we report a higher conversion rate?",
+ limit:"Draft a descriptive comparison of two disjoint groups over the same window. No causal or statistical significance claim. No publication.",
+ labels:["Baseline visitors","Baseline buyers","Campaign visitors","Campaign buyers","Same conversion definition? (1 yes, 0 no)"],
+ base:[1000,60,2000,100,1],fix:[1000,60,2000,140,1],
+ roles:["Campaign lead","Analyst","Reader"],
+ questions:["Did the number of buyers rise?","Did the share of buyers rise?","Is conversion defined consistently?"],
+ next:"Verify assignment and tracking, then report both denominators and uncertainty. Avoid causal language.",
+ hint:"The revision is a hypothetical second sample. Never edit observed counts to make a claim pass. Change the definition flag to 0 to test comparability.",
+ calc:([a,b,c,d,e])=>{
+ if(!a||!c||b>a||d>c||e>1)throw Error("Use positive visitor counts, buyers ≤ visitors and a 0 or 1 flag.");
+ return [[d>b,b+" → "+d+" buyers.","Report the volume change separately.",true],
+ [d/c>b/a,(100*b/a).toFixed(2)+"% → "+(100*d/c).toFixed(2)+"%.","Withdraw the higher-rate claim."],
+ [!!e,e?"Same definition declared.":"Definitions differ.","Recalculate both groups using one definition."]]}}
+];
+function evaluateCase(c,v){
+ if(v.length!==c.labels.length||v.some(x=>!Number.isSafeInteger(x)||x<0||x>90000000))throw Error("Use whole numbers from 0 to 90,000,000 in every field.");
+ const rows=c.calc(v);
+ return {rows,held:rows.some(([pass,,,info])=>!pass&&!info)};
+}
+function makePlan(c){
+ return {intent:c.goal,boundary:c.limit,personas:Object.fromEntries(c.roles.map((r,i)=>[r,c.questions[i]])),
+ steps:[{title:"Reconcile source data",exit:"Check original records and document each answer: "+c.questions.join(" ")+(c===cases[2]?" Buyer volume is descriptive only. Require a higher comparable rate.":" Require all checks to pass.")},
+ {title:"Verify before handoff",exit:c.next}]};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let current,results,values;
+function refresh(){
+ el("reason").value=el("choice").value="";el("save").disabled=true;
+ const box=el("readout");box.replaceChildren();results=null;
+ values=Array.from(el("inputs").querySelectorAll("input"),x=>x.valueAsNumber);
+ try{results=evaluateCase(current,values)}catch(e){box.textContent=e.message;el("choice").disabled=true;return}
+ el("choice").disabled=false;el("choice").options[3].disabled=results.held;
+ results.rows.forEach(([pass,msg,next,info],i)=>{
+ const row=document.createElement("article"),title=document.createElement("strong"),p=document.createElement("p");
+ title.textContent=current.roles[i]+" · "+(info?"Context":pass?"Pass":"Hold");
+ if(!pass&&!info)title.className="hold";
+ p.textContent=msg+(!pass?" "+next:"");row.append(title,p);box.append(row)});
+ const out=document.createElement("p");out.id="out";out.textContent=results.held?"Hold. Resolve the flagged checks or stop.":"Ready for human review. "+current.next;box.append(out);
+}
+function loadCase(c,v){
+ current=c;el("goal").textContent=c.goal;el("hint").textContent=c.hint;el("limit").textContent=c.limit;
+ Array.from(el("tabs").children).forEach((b,i)=>b.setAttribute("aria-pressed",cases[i]===c));
+ el("inputs").replaceChildren();
+ c.labels.forEach((l,i)=>{const label=document.createElement("label"),x=document.createElement("input");
+ label.textContent=l;x.type="number";x.min=0;x.value=v[i];x.oninput=refresh;label.append(x);el("inputs").append(label)});refresh();
+}
+function download(name,content){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+cases.forEach(c=>{let b=document.createElement("button");b.textContent=c.name;b.onclick=()=>loadCase(c,c.base);el("tabs").append(b)});
+el("fix").onclick=()=>loadCase(current,current.fix);el("reset").onclick=()=>loadCase(current,current.base);
+el("plan").onclick=()=>download("plan.json",JSON.stringify(makePlan(current),null,2));
+el("choice").onchange=el("reason").oninput=()=>el("save").disabled=!(results&&el("choice").value&&el("reason").value.trim());
+el("save").onclick=()=>{if(!results||el("save").disabled||(results.held&&el("choice").selectedIndex===3))return;
+ download("decision.txt",[new Date().toISOString(),current.goal,current.limit,...current.labels.map((l,i)=>l+": "+values[i]),el("readout").innerText,el("choice").value,el("reason").value].join("\n"))};
+loadCase(cases[0],cases[0].base);
+</script></html>

@@ -1,5 +1,19 @@
 # Milestone Personas
 
+When an agent says “done,” what should you check before acting? Pick a decision, inspect the evidence and leave the next person a reason they can verify.
+
+**[Download the decision desk](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/decisions.html)** and open the saved HTML file in a browser. It works offline. No account, API key or installation required.
+
+| Try a decision | What the first proposal misses | Change one thing |
+|---|---|---|
+| Switch a nightly job to cheaper workers | Spend falls 20%, but four reports arrive late. | Try the revision. Would you pay $80 more to meet the deadline? |
+| Route a supplier invoice | The order has room for $4,000, but receipts support only $2,500 more. | Try the revision, then set prior matches to 1. |
+| Report a campaign lift | Buyers rise from 60 to 100 while conversion falls from 6% to 5%. | Change campaign visitors to 1,500. What can you say without implying causation? |
+
+Enter your own aggregate values or use the fictional examples. **Save decision note** records the inputs, checks, next action and your reason locally. **Get CLI plan** exports a two-step template for the workflow below. Review it before starting. It contains questions only, so attach sanitized evidence separately. The worksheet uses fixed checks. It never sends data to an AI service or executes the proposed action.
+
+## Evidence from a working system
+
 **[Watch the Spark 4.3 experiment](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/spark43-review.mp4)** · [Results and reproduction](SPARK43.md) · [Captions](spark43-review.srt)
 
 Rust ran one long-ASCII query 6.38× as fast as stock Spark. Optimized Java captured most of the gain, and short ASCII and Unicode were slower with the Rust build. See why the three AI reviewers put wider adoption on hold.
@@ -74,6 +88,8 @@ Separate calls can share model blind spots. A matching quotation cannot prove a 
 Live planning sends the intent to the selected service. Review sends the intent, boundary, step, evidence, previous reasons and one role per call. API costs may apply. Keep secrets and personal data out of prompts, logs and pull requests.
 
 ## Contribute a case
+
+To reproduce the [policy comparison](POLICY.md), run `python gate_study.py`. For the three offline cases, run `node check_cases.js` with Node 18+ to check 18 input sets and print the plans. The browser worksheet itself needs no Node installation.
 
 Fork the project and add a synthetic case following healthcare.json. Include one disagreement, the evidence that resolves it, and a replay test. For a newsroom try a fact-checker, an editor and a reader. Translations and examples of reviewer mistakes are especially welcome.
 
