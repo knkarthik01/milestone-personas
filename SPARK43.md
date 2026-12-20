@@ -6,6 +6,8 @@
 
 The Rust build took **84.30 ms** on the long ASCII workload. Stock Spark took 537.87 ms and the Java fast path took 91.65 ms. The Rust version cut median time by 8.0% versus optimized Java, with overlapping ranges across three rounds. Its advantage over stock on this query does not establish that Rust is generally faster than Java.
 
+![Median query time by workload for stock Spark, optimized Java and Rust JNI](spark43-runtime.svg)
+
 | Cached string workload | Stock (ms) | Java fast path (ms) | Rust JNI (ms) | Rust time versus stock |
 |---|---:|---:|---:|---:|
 | 2,048 ASCII characters plus ID | 537.87 | 91.65 | 84.30 | 84.3% shorter |
@@ -14,6 +16,12 @@ The Rust build took **84.30 ms** on the long ASCII workload. Stock Spark took 53
 | 2,047 ASCII characters, é and ID | 507.73 | 489.80 | 484.35 | 4.6% shorter |
 
 The short case bypasses the fast path. Its variation cannot be attributed to JNI calls on those strings. Inputs are synthetic and the timings are real. The query was SELECT sum(length(s)) FROM strings over 120,000 cached rows, including nulls. One GitHub-hosted Linux runner used Spark local[2], Temurin 17 and Rust 1.100.1. All 252 measured totals matched, and all nine JVMs produced the same digest over 12,000 byte slices each.
+
+### Variation across JVMs
+
+![Three JVM medians per implementation and workload, with separate time scales](spark43-forks.svg)
+
+For long ASCII, the Java fast path ranged from 82.54 to 99.90 ms and Rust JNI ranged from 82.73 to 88.72 ms. The ranges overlap. Three JVMs on a single host leave uncertainty about how consistently Rust would win. The dots are offset vertically to separate nearby measurements.
 
 ## Retrospective milestone review
 

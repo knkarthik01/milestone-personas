@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 514" width="960" height="514" font-family="Arial, sans-serif" fill="#182d40">
+<rect width="960" height="514" rx="12" fill="#f8fafc"/>
+<text x="28" y="38" font-size="26" font-weight="700" text-anchor="start">Spark SQL length()   /   Median query time</text>
+<text x="28" y="67" font-size="17" font-weight="400" text-anchor="start">Milliseconds, lower is better. Each bar shows the median of three JVM medians.</text>
+<rect x="196" y="88" width="15" height="15" fill="#53657a" rx="2"/>
+<text x="219" y="102" font-size="16" font-weight="600" text-anchor="start">Stock Spark</text>
+<rect x="386" y="88" width="15" height="15" fill="#2162b0" rx="2"/>
+<text x="409" y="102" font-size="16" font-weight="600" text-anchor="start">Java fast path</text>
+<rect x="576" y="88" width="15" height="15" fill="#b44719" rx="2"/>
+<text x="599" y="102" font-size="16" font-weight="600" text-anchor="start">Rust JNI</text>
+<rect x="196" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="196" y="465" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<rect x="306" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="306" y="465" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<rect x="416" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="416" y="465" font-size="15" font-weight="400" text-anchor="middle">200</text>
+<rect x="526" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="526" y="465" font-size="15" font-weight="400" text-anchor="middle">300</text>
+<rect x="636" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="636" y="465" font-size="15" font-weight="400" text-anchor="middle">400</text>
+<rect x="746" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="746" y="465" font-size="15" font-weight="400" text-anchor="middle">500</text>
+<rect x="856" y="122" width="1" height="322" fill="#d2dbe4" rx="2"/>
+<text x="856" y="465" font-size="15" font-weight="400" text-anchor="middle">600</text>
+<text x="28" y="162" font-size="18" font-weight="600" text-anchor="start">Long ASCII</text>
+<rect x="196" y="126" width="591.66" height="17" fill="#53657a" rx="2"/>
+<text x="796.66" y="140" font-size="15" font-weight="600" text-anchor="start">537.87</text>
+<rect x="196" y="148" width="100.82" height="17" fill="#2162b0" rx="2"/>
+<text x="305.82" y="162" font-size="15" font-weight="600" text-anchor="start">91.65</text>
+<rect x="196" y="170" width="92.73" height="17" fill="#b44719" rx="2"/>
+<text x="297.73" y="184" font-size="15" font-weight="600" text-anchor="start">84.30</text>
+<text x="28" y="244" font-size="18" font-weight="600" text-anchor="start">Short ASCII</text>
+<rect x="196" y="208" width="68.95" height="17" fill="#53657a" rx="2"/>
+<text x="273.95" y="222" font-size="15" font-weight="600" text-anchor="start">62.68</text>
+<rect x="196" y="230" width="77.45" height="17" fill="#2162b0" rx="2"/>
+<text x="282.45" y="244" font-size="15" font-weight="600" text-anchor="start">70.41</text>
+<rect x="196" y="252" width="80.95" height="17" fill="#b44719" rx="2"/>
+<text x="285.95" y="266" font-size="15" font-weight="600" text-anchor="start">73.60</text>
+<text x="28" y="326" font-size="18" font-weight="600" text-anchor="start">Unicode</text>
+<rect x="196" y="290" width="148.66" height="17" fill="#53657a" rx="2"/>
+<text x="353.65999999999997" y="304" font-size="15" font-weight="600" text-anchor="start">135.15</text>
+<rect x="196" y="312" width="162.38" height="17" fill="#2162b0" rx="2"/>
+<text x="367.38" y="326" font-size="15" font-weight="600" text-anchor="start">147.61</text>
+<rect x="196" y="334" width="167.73" height="17" fill="#b44719" rx="2"/>
+<text x="372.73" y="348" font-size="15" font-weight="600" text-anchor="start">152.49</text>
+<text x="28" y="408" font-size="18" font-weight="600" text-anchor="start">Late Unicode</text>
+<rect x="196" y="372" width="558.5" height="17" fill="#53657a" rx="2"/>
+<text x="763.5" y="386" font-size="15" font-weight="600" text-anchor="start">507.73</text>
+<rect x="196" y="394" width="538.78" height="17" fill="#2162b0" rx="2"/>
+<text x="743.78" y="408" font-size="15" font-weight="600" text-anchor="start">489.80</text>
+<rect x="196" y="416" width="532.79" height="17" fill="#b44719" rx="2"/>
+<text x="737.79" y="430" font-size="15" font-weight="600" text-anchor="start">484.35</text>
+<text x="28" y="497" font-size="15" font-weight="400" text-anchor="start">Spark 4.3.0   /   local[2]   /   120,000 cached rows   /   One GitHub Actions runner   /   20 Dec 2026</text>
+</svg>

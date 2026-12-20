@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 514" width="960" height="514" font-family="Arial, sans-serif" fill="#182d40">
+<rect width="960" height="514" rx="12" fill="#f8fafc"/>
+<text x="28" y="38" font-size="26" font-weight="700" text-anchor="start">How much did timings vary across JVMs?</text>
+<text x="28" y="67" font-size="17" font-weight="400" text-anchor="start">Each dot is one JVM’s median of 7 trials. Each panel uses its own scale in milliseconds.</text>
+<rect x="26" y="87" width="440" height="182" fill="#eaf0f6" rx="2"/>
+<text x="42" y="115" font-size="18" font-weight="700" text-anchor="start">Long ASCII</text>
+<rect x="168" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="168" y="253" font-size="14" font-weight="400" text-anchor="middle">75</text>
+<rect x="222" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="222" y="253" font-size="14" font-weight="400" text-anchor="middle">81</text>
+<rect x="276" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="276" y="253" font-size="14" font-weight="400" text-anchor="middle">87</text>
+<rect x="330" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="330" y="253" font-size="14" font-weight="400" text-anchor="middle">93</text>
+<rect x="384" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="384" y="253" font-size="14" font-weight="400" text-anchor="middle">99</text>
+<rect x="438" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="438" y="253" font-size="14" font-weight="400" text-anchor="middle">105</text>
+<text x="40" y="161" font-size="16" font-weight="600" text-anchor="start">Java fast path</text>
+<circle cx="235.88" cy="144" r="5.5" fill="#2162b0">
+<title>82.54 ms</title>
+</circle>
+<circle cx="317.89" cy="156" r="5.5" fill="#2162b0">
+<title>91.65 ms</title>
+</circle>
+<circle cx="392.09" cy="168" r="5.5" fill="#2162b0">
+<title>99.90 ms</title>
+</circle>
+<text x="40" y="210" font-size="16" font-weight="600" text-anchor="start">Rust JNI</text>
+<circle cx="237.57" cy="193" r="5.5" fill="#b44719">
+<title>82.73 ms</title>
+</circle>
+<circle cx="251.71" cy="205" r="5.5" fill="#b44719">
+<title>84.30 ms</title>
+</circle>
+<circle cx="291.47" cy="217" r="5.5" fill="#b44719">
+<title>88.72 ms</title>
+</circle>
+<rect x="494" y="87" width="440" height="182" fill="#eaf0f6" rx="2"/>
+<text x="510" y="115" font-size="18" font-weight="700" text-anchor="start">Short ASCII</text>
+<rect x="636" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="636" y="253" font-size="14" font-weight="400" text-anchor="middle">65</text>
+<rect x="690" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="690" y="253" font-size="14" font-weight="400" text-anchor="middle">68</text>
+<rect x="744" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="744" y="253" font-size="14" font-weight="400" text-anchor="middle">71</text>
+<rect x="798" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="798" y="253" font-size="14" font-weight="400" text-anchor="middle">74</text>
+<rect x="852" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="852" y="253" font-size="14" font-weight="400" text-anchor="middle">77</text>
+<rect x="906" y="130" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="906" y="253" font-size="14" font-weight="400" text-anchor="middle">80</text>
+<text x="508" y="161" font-size="16" font-weight="600" text-anchor="start">Java fast path</text>
+<circle cx="707.02" cy="144" r="5.5" fill="#2162b0">
+<title>68.95 ms</title>
+</circle>
+<circle cx="733.36" cy="156" r="5.5" fill="#2162b0">
+<title>70.41 ms</title>
+</circle>
+<circle cx="785.67" cy="168" r="5.5" fill="#2162b0">
+<title>73.31 ms</title>
+</circle>
+<text x="508" y="210" font-size="16" font-weight="600" text-anchor="start">Rust JNI</text>
+<circle cx="784.50" cy="193" r="5.5" fill="#b44719">
+<title>73.25 ms</title>
+</circle>
+<circle cx="790.71" cy="205" r="5.5" fill="#b44719">
+<title>73.60 ms</title>
+</circle>
+<circle cx="888.56" cy="217" r="5.5" fill="#b44719">
+<title>79.03 ms</title>
+</circle>
+<rect x="26" y="283" width="440" height="182" fill="#eaf0f6" rx="2"/>
+<text x="42" y="311" font-size="18" font-weight="700" text-anchor="start">Unicode</text>
+<rect x="168" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="168" y="449" font-size="14" font-weight="400" text-anchor="middle">145</text>
+<rect x="222" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="222" y="449" font-size="14" font-weight="400" text-anchor="middle">147</text>
+<rect x="276" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="276" y="449" font-size="14" font-weight="400" text-anchor="middle">149</text>
+<rect x="330" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="330" y="449" font-size="14" font-weight="400" text-anchor="middle">151</text>
+<rect x="384" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="384" y="449" font-size="14" font-weight="400" text-anchor="middle">153</text>
+<rect x="438" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="438" y="449" font-size="14" font-weight="400" text-anchor="middle">155</text>
+<text x="40" y="357" font-size="16" font-weight="600" text-anchor="start">Java fast path</text>
+<circle cx="196.88" cy="340" r="5.5" fill="#2162b0">
+<title>146.07 ms</title>
+</circle>
+<circle cx="238.60" cy="352" r="5.5" fill="#2162b0">
+<title>147.61 ms</title>
+</circle>
+<circle cx="247.57" cy="364" r="5.5" fill="#2162b0">
+<title>147.95 ms</title>
+</circle>
+<text x="40" y="406" font-size="16" font-weight="600" text-anchor="start">Rust JNI</text>
+<circle cx="221.25" cy="389" r="5.5" fill="#b44719">
+<title>146.97 ms</title>
+</circle>
+<circle cx="370.10" cy="401" r="5.5" fill="#b44719">
+<title>152.49 ms</title>
+</circle>
+<circle cx="397.62" cy="413" r="5.5" fill="#b44719">
+<title>153.50 ms</title>
+</circle>
+<rect x="494" y="283" width="440" height="182" fill="#eaf0f6" rx="2"/>
+<text x="510" y="311" font-size="18" font-weight="700" text-anchor="start">Late Unicode</text>
+<rect x="636" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="636" y="449" font-size="14" font-weight="400" text-anchor="middle">480</text>
+<rect x="690" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="690" y="449" font-size="14" font-weight="400" text-anchor="middle">484</text>
+<rect x="744" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="744" y="449" font-size="14" font-weight="400" text-anchor="middle">488</text>
+<rect x="798" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="798" y="449" font-size="14" font-weight="400" text-anchor="middle">492</text>
+<rect x="852" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="852" y="449" font-size="14" font-weight="400" text-anchor="middle">496</text>
+<rect x="906" y="326" width="1" height="103" fill="#c5d1dc" rx="2"/>
+<text x="906" y="449" font-size="14" font-weight="400" text-anchor="middle">500</text>
+<text x="508" y="357" font-size="16" font-weight="600" text-anchor="start">Java fast path</text>
+<circle cx="718.28" cy="340" r="5.5" fill="#2162b0">
+<title>486.09 ms</title>
+</circle>
+<circle cx="768.33" cy="352" r="5.5" fill="#2162b0">
+<title>489.80 ms</title>
+</circle>
+<circle cx="833.95" cy="364" r="5.5" fill="#2162b0">
+<title>494.66 ms</title>
+</circle>
+<text x="508" y="406" font-size="16" font-weight="600" text-anchor="start">Rust JNI</text>
+<circle cx="681.84" cy="389" r="5.5" fill="#b44719">
+<title>483.40 ms</title>
+</circle>
+<circle cx="694.79" cy="401" r="5.5" fill="#b44719">
+<title>484.35 ms</title>
+</circle>
+<circle cx="844.95" cy="413" r="5.5" fill="#b44719">
+<title>495.48 ms</title>
+</circle>
+<text x="28" y="497" font-size="15" font-weight="400" text-anchor="start">Spark 4.3.0   /   local[2]   /   120,000 cached rows   /   One GitHub Actions runner   /   20 Dec 2026</text>
+</svg>
