@@ -1,5 +1,9 @@
 # Milestone Personas
 
+**[Watch the 1:50 order review demo](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/order-review.mp4)** · [Run it yourself](ORDERS.md) · [Captions](order-review.srt)
+
+Would you flag two $49 orders from the same customer? Follow a real Python checker from a false alarm to a corrected rule and five passing tests. Run `python order_demo.py` to replay the recorded AI reviews locally. The six records are fictional and the decisions are scripted.
+
 You ask an agent to explore a faster function. After a meeting, you come back to a plan to replace the entire engine. Where did the scope change? Who checked the tradeoff? What decision do you actually need to make?
 
 Milestone Personas is a proposed pattern for that handoff. Keep the original goal visible, work on one small milestone, and give several AI reviewers the same evidence in separate calls. Each quotes a specific detail, scores readiness out of ten and suggests a next action. A human records the decision and why.

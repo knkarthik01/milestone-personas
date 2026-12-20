@@ -1,0 +1,70 @@
+1
+00:00:00,100 --> 00:00:06,587
+A customer places two orders for forty-nine dollars. Would you
+flag the second one as a duplicate?
+
+2
+00:00:06,767 --> 00:00:14,003
+Let's build a checker for a small store. We'll use six fictional
+records, and leave the original file untouched.
+
+3
+00:00:14,183 --> 00:00:24,837
+We have two milestones. First, classify the orders. Then, test
+the fix. Three AI reviewers check the evidence at each step.
+
+4
+00:00:25,017 --> 00:00:30,837
+Our first attempt matches the customer and the amount. Watch what
+happens to the second row.
+
+5
+00:00:31,017 --> 00:00:38,920
+The checker calls it a repeat. But look at the order numbers. A
+one oh one and A one oh two are separate purchases.
+
+6
+00:00:39,100 --> 00:00:47,003
+It also misses a conflict. The same order appears twice, once for
+thirty-two dollars, and again for thirty-seven.
+
+7
+00:00:47,183 --> 00:00:56,170
+All three reviewers give this version two out of ten. Milestone
+Personas blocks approval. In this replay, we choose to revise.
+
+8
+00:00:56,350 --> 00:01:04,253
+Here's the change. Look up the order number first. If it appears
+again, compare the customer and the amount.
+
+9
+00:01:04,433 --> 00:01:11,753
+Now both forty-nine dollar purchases stay separate. The second
+copy of order A one oh three is a genuine repeat.
+
+10
+00:01:11,933 --> 00:01:18,837
+And the five dollar difference on the last row is flagged for a
+person to investigate. All six rows are still there.
+
+11
+00:01:19,017 --> 00:01:25,253
+The reviewers clear the revised example. In this demo, we choose
+to move on to testing.
+
+12
+00:01:25,433 --> 00:01:34,170
+Five tests pass. We also check a case missing from the original
+file. What if the same order number belongs to a different
+customer?
+
+13
+00:01:34,350 --> 00:01:40,920
+The reviewers give the tests full marks for this small example.
+The final decision still belongs to you.
+
+14
+00:01:41,100 --> 00:01:50,337
+Try the replay yourself. Run this command to see both versions,
+the reviews, and the tests. No API key required.

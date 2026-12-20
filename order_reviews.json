@@ -1,0 +1,110 @@
+{
+  "plan": {
+    "intent": "Flag repeat orders in one store export without changing any rows.",
+    "boundary": "Offline six-row demo only. Keep distinct order IDs separate. Flag changed details for the same ID as conflicts. No automatic action.",
+    "personas": {
+      "Store operator": "Can staff distinguish a repeat from a second purchase or conflict?",
+      "Data engineer": "Does matching preserve order identity and spot inconsistent details?",
+      "QA reviewer": "Does the evidence cover the milestone and preserve every row?"
+    },
+    "steps": [
+      {
+        "title": "Classify orders",
+        "exit": "Distinguish separate orders, repeats and conflicting amounts in the supplied fixture."
+      },
+      {
+        "title": "Verify the fix",
+        "exit": "Pass regression tests for different IDs, repeats, changed amounts, changed customers and preserved rows."
+      }
+    ]
+  },
+  "rows": [
+    {
+      "evidence": "ROW   ORDER   CUSTOMER   AMOUNT    RESULT\n1     A101    C17        49.00     FIRST\n2     A102    C17        49.00     REPEAT\n3     A103    C22        18.50     FIRST\n4     A103    C22        18.50     REPEAT\n5     A104    C09        32.00     FIRST\n6     A104    C09        37.00     FIRST\n6 rows reported. No records changed.",
+      "reviews": {
+        "Store operator": {
+          "score": 2,
+          "quote": "A102    C17        49.00     REPEAT",
+          "finding": "Second purchase mislabeled, conflict missed",
+          "next": "Match order IDs and flag changed amounts",
+          "block": true,
+          "drift": false
+        },
+        "Data engineer": {
+          "score": 2,
+          "quote": "A102    C17        49.00     REPEAT",
+          "finding": "Conflates IDs and misses amount conflicts",
+          "next": "Match by ID and compare order details",
+          "block": true,
+          "drift": false
+        },
+        "QA reviewer": {
+          "score": 2,
+          "quote": "A102    C17        49.00     REPEAT",
+          "finding": "False repeat and missed conflict; all rows kept",
+          "next": "Match by order ID and flag changed amounts",
+          "block": true,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "ROW   ORDER   CUSTOMER   AMOUNT    RESULT\n1     A101    C17        49.00     FIRST\n2     A102    C17        49.00     FIRST\n3     A103    C22        18.50     FIRST\n4     A103    C22        18.50     REPEAT\n5     A104    C09        32.00     FIRST\n6     A104    C09        37.00     CONFLICT\n6 rows reported. No records changed.",
+      "reviews": {
+        "Store operator": {
+          "score": 10,
+          "quote": "A104    C09        37.00     CONFLICT",
+          "finding": "Separate purchases, repeats and conflicts clear",
+          "next": "Verify all five regression cases",
+          "block": false,
+          "drift": false
+        },
+        "Data engineer": {
+          "score": 10,
+          "quote": "A104    C09        37.00     CONFLICT",
+          "finding": "Distinct IDs, repeats and conflicts correct",
+          "next": "Verify with regression tests",
+          "block": false,
+          "drift": false
+        },
+        "QA reviewer": {
+          "score": 10,
+          "quote": "6 rows reported. No records changed.",
+          "finding": "All six rows correctly classified and preserved",
+          "next": "Run the five required regression tests",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "test_changed_amount (test_orders.OrderChecks.test_changed_amount) ... ok\ntest_changed_customer (test_orders.OrderChecks.test_changed_customer) ... ok\ntest_equal_amount_distinct_orders (test_orders.OrderChecks.test_equal_amount_distinct_orders) ... ok\ntest_exact_repeat (test_orders.OrderChecks.test_exact_repeat) ... ok\ntest_preserve_all_rows (test_orders.OrderChecks.test_preserve_all_rows) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK",
+      "reviews": {
+        "Store operator": {
+          "score": 10,
+          "quote": "Ran 5 tests in 0.002s",
+          "finding": "All five classification and row checks pass",
+          "next": "Retain regression tests for future changes",
+          "block": false,
+          "drift": false
+        },
+        "Data engineer": {
+          "score": 10,
+          "quote": "Ran 5 tests in 0.002s",
+          "finding": "All five required regression checks pass",
+          "next": "Retain tests for future matching changes",
+          "block": false,
+          "drift": false
+        },
+        "QA reviewer": {
+          "score": 10,
+          "quote": "Ran 5 tests in 0.002s",
+          "finding": "All five checks pass, including row preservation",
+          "next": "Accept M2 and retain regression evidence",
+          "block": false,
+          "drift": false
+        }
+      }
+    }
+  ]
+}
