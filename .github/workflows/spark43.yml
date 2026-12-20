@@ -1,0 +1,32 @@
+name: Spark 4.3 Java and Rust
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/spark43.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --no-cache-dir pyspark==4.3.0
+      - run: python -m unittest -v test_spark43
+      - run: python spark43.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spark43-results
+          path: spark-results/
+          if-no-files-found: warn
