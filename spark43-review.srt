@@ -1,0 +1,60 @@
+1
+00:00:00,100 --> 00:00:07,837
+Could a small piece of Rust make Spark faster? We tested a real
+Spark SQL query, with two Java baselines.
+
+2
+00:00:08,017 --> 00:00:14,503
+We scanned the whole release. The experiment changes one Java
+method that counts characters in a string.
+
+3
+00:00:14,683 --> 00:00:22,670
+The original loop walks through the string one character at a
+time. For plain ASCII, the byte count already gives us the
+answer.
+
+4
+00:00:22,850 --> 00:00:31,420
+For eligible byte arrays, the Java version checks eight bytes at
+a time. The Rust version calls a native function for each
+eligible string.
+
+5
+00:00:31,600 --> 00:00:40,253
+We kept the original Spark code as a fallback. Each version had
+to agree on twelve thousand test inputs, including malformed
+text.
+
+6
+00:00:40,433 --> 00:00:48,003
+For each workload, we warmed up the query four times, then timed
+seven runs in each of three fresh processes per version.
+
+7
+00:00:48,183 --> 00:00:56,503
+Long ASCII strings took five hundred thirty-eight milliseconds on
+stock Spark. With Rust, that dropped to eighty-four milliseconds.
+
+8
+00:00:56,683 --> 00:01:05,420
+But optimized Java captured most of that gain. Rust won two of
+three long ASCII comparisons. Java narrowly won the third.
+
+9
+00:01:05,600 --> 00:01:15,003
+Short strings bypassed the new check, yet their timings still
+varied. Unicode also ran slower. A single runner cannot tell us
+why.
+
+10
+00:01:15,183 --> 00:01:23,420
+Three AI reviewers scored the evidence after the run. All three
+put wider adoption on hold, even though the correctness checks
+passed.
+
+11
+00:01:23,600 --> 00:01:32,503
+Keep the Java version as a baseline. Before adopting Rust, repeat
+the test on real input distributions and measure native call
+costs.

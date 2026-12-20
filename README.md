@@ -1,5 +1,9 @@
 # Milestone Personas
 
+**[Watch the Spark 4.3 experiment](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/spark43-review.mp4)** · [Results and reproduction](SPARK43.md) · [Captions](spark43-review.srt)
+
+Rust ran one long-ASCII query 6.38× as fast as stock Spark. Optimized Java captured most of the gain, and short ASCII and Unicode were slower with the Rust build. See why the three AI reviewers put wider adoption on hold.
+
 **[Watch the 1:50 order review demo](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/order-review.mp4)** · [Run it yourself](ORDERS.md) · [Captions](order-review.srt)
 
 Would you flag two $49 orders from the same customer? Follow a real Python checker from a false alarm to a corrected rule and five passing tests. Run `python order_demo.py` to replay the recorded AI reviews locally. The six records are fictional and the decisions are scripted.

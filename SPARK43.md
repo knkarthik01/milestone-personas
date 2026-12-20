@@ -1,5 +1,30 @@
 # Does a Rust fast path help Spark SQL length?
 
+[Narrated demo](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/spark43-review.mp4) · [Captions](spark43-review.srt) · [Successful Actions run](https://github.com/knkarthik01/milestone-personas/actions/runs/50670675426) · [Raw timings](spark43-raw.csv) · [Java patch](spark43.patch) · [Rust implementation](ascii.rs)
+
+## What we measured on December 20, 2026
+
+The Rust build took **84.30 ms** on the long ASCII workload. Stock Spark took 537.87 ms and the Java fast path took 91.65 ms. The Rust version cut median time by 8.0% versus optimized Java, with overlapping ranges across three rounds. Its advantage over stock on this query does not establish that Rust is generally faster than Java.
+
+| Cached string workload | Stock (ms) | Java fast path (ms) | Rust JNI (ms) | Rust time versus stock |
+|---|---:|---:|---:|---:|
+| 2,048 ASCII characters plus ID | 537.87 | 91.65 | 84.30 | 84.3% shorter |
+| 24 ASCII characters plus ID | 62.68 | 70.41 | 73.60 | 17.4% longer |
+| Repeated Japanese text and emoji plus ID | 135.15 | 147.61 | 152.49 | 12.8% longer |
+| 2,047 ASCII characters, é and ID | 507.73 | 489.80 | 484.35 | 4.6% shorter |
+
+The short case bypasses the fast path. Its variation cannot be attributed to JNI calls on those strings. Inputs are synthetic and the timings are real. The query was SELECT sum(length(s)) FROM strings over 120,000 cached rows, including nulls. One GitHub-hosted Linux runner used Spark local[2], Temurin 17 and Rust 1.100.1. All 252 measured totals matched, and all nine JVMs produced the same digest over 12,000 byte slices each.
+
+## Retrospective milestone review
+
+| AI persona | Scope | Correctness for the experiment | Prefer Rust for wider use |
+|---|---:|---:|---:|
+| Spark maintainer | 9 | 8 | 5 |
+| Runtime engineer | 9 | 8 | 5 |
+| Performance engineer | 10 | 8 | 4 |
+
+**Hold wider adoption.** The reviewers assessed supplied evidence after the run. These are AI judgments out of ten, not Apache endorsements or live approvals. Repeat across hosts with realistic string lengths, per-case counters and GC profiling. Keep the Java baseline. Run `python spark43_reviews.py` to validate quotes and replay [the recorded reviews](spark43-reviews.json) offline. The replay always refers to run 50670675426. A fresh run needs fresh reviews.
+
 Independent experiment on [Apache Spark v4.3.0](https://github.com/apache/spark/tree/98bc0212c94705434471627068f41e374ccab143). No changes to Apache's repository. This experiment replaces one method's hot path through a classpath overlay. Most of Spark remains JVM code.
 
 ## Run

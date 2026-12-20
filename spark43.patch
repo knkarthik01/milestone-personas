@@ -1,0 +1,17 @@
+--- a/common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
++++ b/common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+@@ -295,6 +295,14 @@
+    * Hence, this method should generally only be called once for non-empty UTF-8 strings.
+    */
+   private int getNumChars() {
++    // Experimental fast path. Java retains all non-ASCII and off-heap handling.
++    if (numBytes >= 128 && numBytes <= 65536 && base instanceof byte[] data) {
++      long index = offset - BYTE_ARRAY_OFFSET;
++      if (index >= 0 && index <= data.length - numBytes
++          && AsciiGate.accept(data, (int) index, numBytes)) {
++        return numBytes;
++      }
++    }
+     int len = 0;
+     for (int i = 0; i < numBytes; i += numBytesForFirstByte(getByte(i))) {
+       len += 1;

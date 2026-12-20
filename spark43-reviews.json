@@ -1,0 +1,92 @@
+{
+  "run": "https://github.com/knkarthik01/milestone-personas/actions/runs/50670675426",
+  "milestones": [
+    {
+      "evidence": "Spark 4.3.0 tag 98bc0212c94705434471627068f41e374ccab143 matched the downloaded archive. 27,196 files, 1,348 Java, 6,339 Scala. Patch applies to UTF8String.getNumChars only. Eligible on-heap byte arrays of 128 through 65,536 bytes use a Java word scan or Rust is_ascii through JNI. All other cases use the original Spark loop.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 9,
+          "quote": "All other cases use the original Spark loop.",
+          "finding": "Verified Spark inventory and narrow patch scope preserve the original fallback.",
+          "next": "Keep eligibility bounds and fallback behavior explicit in the pilot specification.",
+          "block": false,
+          "drift": false
+        },
+        "Runtime engineer": {
+          "score": 9,
+          "quote": "Patch applies to UTF8String.getNumChars only.",
+          "finding": "Verified source identity, narrow patch scope and bounded eligibility support the pilot.",
+          "next": "Preserve the source hash and eligibility limits in the runtime test manifest.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 10,
+          "quote": "Patch applies to UTF8String.getNumChars only.",
+          "finding": "Verified inventory and explicit eligibility bounds keep the pilot tightly scoped.",
+          "next": "Retain the original Spark fallback and documented eligibility bounds.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "Rust edge test and Java builds passed. Verified stock jar and overlay class origins, 9 matching parity digests over 12,000 slices per JVM, malformed bytes and offsets included. All 252 SQL totals matched an independent formula. InMemoryTableScan appeared in every JVM log. Fast-path acceptance checked with a process-wide flag. JNI validates bounds, uses GetPrimitiveArrayCritical, scans at most 65536 bytes, releases with JNI_ABORT. No GC profiling or full upstream test suite.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 8,
+          "quote": "9 matching parity digests over 12,000 slices per JVM",
+          "finding": "Strong bounded parity evidence, but process-wide flags cannot verify each fallback case.",
+          "next": "Add per-case path assertions for boundary, malformed, Unicode and off-heap inputs.",
+          "block": false,
+          "drift": false
+        },
+        "Runtime engineer": {
+          "score": 8,
+          "quote": "Verified stock jar and overlay class origins",
+          "finding": "Class origins, parity and bounded JNI access support correctness despite coarse diagnostics.",
+          "next": "Add per-case fast-path counters and run JNI checks with -Xcheck:jni.",
+          "block": false,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 8,
+          "quote": "All 252 SQL totals matched an independent formula.",
+          "finding": "Parity supports bounded correctness, though process-wide flags lack per-case attribution.",
+          "next": "Add per-case fast-path counters and profile GC during JNI critical sections.",
+          "block": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "evidence": "One GitHub runner, local[2], cached sum(length(s)), 120000 rows with nulls. Four warmups then seven trials per case per JVM. Three rotated forks per mode. Timings in ms for each fork median: {\"long_ascii\": {\"stock\": [537.8713, 530.114, 562.276], \"java\": [99.8991, 91.6548, 82.5425], \"rust\": [88.719, 84.3008, 82.7305]}, \"short_ascii\": {\"stock\": [74.8477, 62.678, 61.8102], \"java\": [70.4092, 73.3149, 68.9455], \"rust\": [73.2502, 79.0313, 73.5951]}, \"unicode\": {\"stock\": [178.2593, 135.1472, 133.5271], \"java\": [147.6147, 146.0698, 147.9472], \"rust\": [153.5043, 152.4853, 146.9723]}, \"late_unicode\": {\"stock\": [535.7831, 507.5434, 507.7297], \"java\": [494.663, 489.8019, 486.0949], \"rust\": [483.3956, 495.478, 484.355]}}. Rust vs stock on long ASCII 6.380x, vs optimized Java 1.087x. Short ASCII bypasses both fast paths. No claims for production.",
+      "reviews": {
+        "Spark maintainer": {
+          "score": 5,
+          "quote": "vs optimized Java 1.087x",
+          "finding": "Rust beats stock on long ASCII but lacks a consistent advantage over optimized Java.",
+          "next": "Repeat across runners and more forks, measuring JNI overhead and GC impact.",
+          "block": true,
+          "drift": false
+        },
+        "Runtime engineer": {
+          "score": 5,
+          "quote": "vs optimized Java 1.087x",
+          "finding": "Rust's modest Java advantage varies across forks, with JNI and GC costs unmeasured.",
+          "next": "Repeat across hosts and forks with GC profiling and JNI critical-section timing.",
+          "block": true,
+          "drift": false
+        },
+        "Performance engineer": {
+          "score": 4,
+          "quote": "vs optimized Java 1.087x.",
+          "finding": "Long ASCII gains over Java overlap fork variation. Short ASCII and Unicode regress vs both.",
+          "next": "Repeat across runners with more forks and quantify uncertainty against both baselines.",
+          "block": true,
+          "drift": false
+        }
+      }
+    }
+  ]
+}
