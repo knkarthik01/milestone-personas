@@ -2,7 +2,7 @@
 
 Can people catch more consequential errors in AI work without spending longer reviewing it? The primary outcome is the share of wrong proposals that people approve. Track unnecessary holds, review time and perceived workload separately. An agent that blocks everything fails the usefulness test.
 
-The dates below are planning targets. Each phase ends when its evidence is available. [Current benchmark work](phase1/README.md) | [Working paper](Cognitive-Burden.pdf) | [Offline practice](handoff-practice.html)
+The dates below are planning targets. Each phase ends when its evidence is available. [120-case comparison](study/README.md) | [Development pilot](phase1/README.md) | [Working paper](Cognitive-Burden.pdf) | [Offline practice](handoff-practice.html)
 
 ## 1. Check the benchmark and compare models | Dec 21-27, 2026
 
@@ -11,10 +11,11 @@ Started Dec 20. The first Qwen 0.5B pilot rejected every proposal, including 64 
 - [x] Preserve the balanced 128-case pilot. Recompute each label independently from the requested comparison.
 - [x] Add paired questions asking whether the same claim is correct and incorrect. Record both answers and compare with constant baselines.
 - [x] Compare Qwen 0.5B and 1.5B on the [paired diagnostic and digit controls](phase1/RESULTS.md).
-- [ ] Isolate number selection, arithmetic and claim interpretation, then evaluate Qwen 7B and Llama 3.2 3B as hardware and access allow. Add GPT and Claude once credentials and a spending limit are configured.
-- [ ] Freeze prompts and scoring before evaluating at least 100 fresh tasks. Use new workloads or time windows. Keep related trials together and exclude development examples. Include obvious controls and missing evidence.
-- [ ] Compare A direct review, B milestone checks, C milestone checks with analyst and operator reviews, and D the same reviews with executable verification. Also report the verifier alone. Record when an external rule effectively supplies the answer.
-- [ ] Publish raw decisions, per-domain error rates with denominators, paired uncertainty intervals, disagreement, token counts, end-to-end latency, cost and a reproduction command.
+- [x] Test baseline selection, arithmetic and claim interpretation on 32 development cases.
+- [x] Score 120 fresh synthetic cases with Qwen2.5 7B and Llama 3.2 3B. Include missing evidence and four response-format checks per model.
+- [x] Compare direct, stepwise, specialist and verified reviews with repeated votes and verification alone. Publish [raw decisions, timing and uncertainty](study/RESULTS.md).
+- [ ] Confirm direct review plus verification on independent examples. Test executable checks for both fields and measure incorrect reasons. Add actual workflow executions and per-policy timing before drawing deployment conclusions.
+- [ ] Independently reproduce the study. Add GPT and Claude once credentials and a spending limit are configured.
 
 **Exit criterion** A second person can reproduce the comparison and identify failures. Keep unresponsive models in the results, flag them and avoid attributing gains to personas when only the verifier works.
 

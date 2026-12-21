@@ -2,7 +2,7 @@
 
 When an agent says “done,” what should you check before acting? Pick a decision, inspect the evidence and leave the next person a reason they can verify.
 
-[Project roadmap](ROADMAP.md) | [Phase 1 benchmark and results](phase1/README.md)
+[Project roadmap](ROADMAP.md) | [120-case benchmark](study/README.md) | [Early diagnostics](phase1/README.md)
 
 **[Download the decision desk](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/decisions.html)** and open the saved HTML file in a browser. It works offline. No account, API key or installation required.
 
