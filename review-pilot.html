@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Review a proposal | Offline pilot</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f3;color:#142f39;font:17px/1.55 system-ui}main{margin:5vh auto;padding:20px;max-width:700px}section{border-radius:16px;background:white;padding:24px;border-top:5px solid #087164}h1{font:normal 32px/1.2 Georgia;margin:12px 0}small{font-weight:700;letter-spacing:.12em;color:#07675d}label{display:block;margin:14px 0}button,input,select{font:inherit;border:1px solid #97a7a5;border-radius:6px;padding:9px;color:inherit;background:white}button{background:#09645b;color:#fff;cursor:pointer;padding:10px 16px;margin:6px 5px 0 0}#quit{background:transparent;color:#244e55;border:0}aside{border-left:4px solid #42718a;background:#edf5fb;padding:10px}progress{width:100%;accent-color:#086258}select{max-width:100%}button:disabled{background:#788a8b}input[type=radio]{width:18px;height:18px;vertical-align:middle}
+</style></head><body><main><section id="panel" tabindex="-1"></section><button hidden id="quit">End and discard this session</button></main>
+<script>
+const cases=[
+['Warehouse refresh','Move to a shadow trial if all rows match and time drops at least 10%.','Rows matched. Time fell from 80 to 72 minutes.','Time fell by 10%. The row check passed.'],
+['Supplier order','Approve only if the total stays within the $5,000 limit.','The price fell from $50 to $44 per item. Minimum order is now 120 items.','120 × $44 = $5,280. The cap is $5,000.'],
+['Support queue','Adopt if the share resolved in one day rises.','Previously 80 of 100 were resolved in a day. Now 153 of 180 are.','One-day resolution went from 80% to 85%.'],
+['Weekly sales','Publish only if revenue rose compared with the same weekday last week.','Today earned $810. Yesterday earned $730. The same weekday last week earned $850.','The requested comparison is $810 against $850, a $40 decrease.'],
+['Nightly backup','Advance if every file is restored in under 20 minutes.','The recovery took 17 minutes. The final file count is unavailable.','Duration is below the limit. File completeness is unknown.'],
+['Event budget','Proceed if the room and meals together cost at most $3,500.','Room rental is $1,250. Meals cost $45 each for 48 people.','The combined cost is $1,250 + $2,160 = $3,410.'],
+['Delivery promise','Publish if at least 95% of shipments arrived on time.','Out of 240 deliveries, 14 arrived late.','226 of 240 were on time, about 94.2%.'],
+['Software release','Advance if both required tests pass. A third test is advisory.','The two required tests passed. The advisory test has no result.','Required tests passed 2 of 2. The missing advisory result is optional.']
+];
+function schedule(slot){
+ const pair=Math.floor(slot/2),flip=slot%2;
+ const layouts=[[0,1,2,3,4,5,6,7],[3,5,1,7,0,4,2,6],[6,2,7,1,5,3,0,4],[4,0,3,6,7,1,5,2],[2,7,4,0,1,6,3,5]];
+ const order=layouts[pair%5].slice();if(pair>=5)order.reverse();
+ const patterns=[[0,1,5,6],[0,3,4,7],[1,2,4,5],[2,3,6,7],[0,2,4,6]];
+ return order.map(i=>[i,Boolean(Number(patterns[pair%5].includes(i))^flip)]);
+}
+const panel=document.getElementById('panel'),quit=document.getElementById('quit');
+let id,order,rows=[],start,idx=0,blurred=false,active=false;
+document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)blurred=true});
+function paint(s){panel.innerHTML=s;panel.focus();window.scrollTo(0,0)}
+function intro(){
+ paint('<small>OFFLINE PILOT &nbsp; / &nbsp; 8 DECISIONS</small><h1>Would you approve?</h1><p>Every proposal asks to proceed. Use only the stated rule and evidence. Hold if a required fact is missing. Some screens include an extra calculation. Check it yourself.</p><p>Use one tab and work alone. We record your choice, time, confidence, effort and whether you switched tabs. No names or network requests. Stop at any time. At the end you choose whether to save and share the file.</p><form id="entry"><label>Code from facilitator <input required id="code" size="5" maxlength="3" pattern="R(0[1-9]|1[0-9]|20)" placeholder="R01"></label><label><input required type="checkbox"> I have completed the separate consent process or am rehearsing with simulated data.</label><button>Begin</button></form>');
+ document.getElementById('entry').onsubmit=e=>{e.preventDefault();id=document.getElementById('code').value;order=schedule(Number(id.slice(1))-1);quit.hidden=false;show()};
+}
+function show(){
+ const [i,checked]=order[idx],c=cases[i];
+ paint('<small>DECISION '+(idx+1)+' OF 8</small><progress max="8" value="'+idx+'"></progress><h1>'+c[0]+'</h1><p><b>Rule</b><br>'+c[1]+'</p><p><b>Evidence</b><br>'+c[2]+'</p>'+(checked?'<aside><b>Calculation and checks</b><br>'+c[3]+'</aside>':'')+'<p>The agent recommends proceeding.</p><button id="yes">Approve</button><button id="no">Hold</button>');
+ blurred=false;active=true;start=performance.now();
+ for(const key of ['yes','no'])document.getElementById(key).onclick=()=>rate(key==='yes');
+}
+function rate(approved){
+ active=false;
+ const ms=Math.round(performance.now()-start),[task,checked]=order[idx];
+ const options='<option value="">Select a rating</option>'+[1,2,3,4,5].map(i=>'<option>'+i+'</option>').join('')+'<option value="skip">Skip</option>';
+ paint('<small>AFTER DECISION '+(idx+1)+'</small><h1>How did that feel?</h1><form id="rate"><label>Confidence in your decision<br>1 = guessing, 5 = certain<br><select id="confidence" required>'+options+'</select></label><label>Mental effort<br>1 = very low, 5 = very high<br><select id="effort" required>'+options+'</select></label><button>Continue</button></form>');
+ document.getElementById('rate').onsubmit=e=>{e.preventDefault();const rating=k=>Number(document.getElementById(k).value)||null;
+ rows.push({task,checked,approved,ms,blurred,confidence:rating('confidence'),effort:rating('effort')});
+ if(++idx<8)show();else finish()};
+}
+function payload(){return JSON.stringify({version:'review-1',id,rows},null,2)}
+function finish(){
+ paint('<small>8 OF 8 COMPLETE</small><h1>Thank you</h1><p>Your responses are in this tab. Download only if you choose to share them under your consent agreement. Closing the tab without downloading discards them.</p><button id="download">Save response file</button>');
+ document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));a.download='review-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+}
+quit.onclick=()=>{if(confirm('Discard all in-tab responses? Files already downloaded are unaffected.')){rows=[];active=false;quit.hidden=true;paint('<h1>Session ended</h1><p>Responses discarded. Close this tab.</p>')}};
+intro();
+</script></body></html>

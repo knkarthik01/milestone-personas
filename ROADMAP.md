@@ -19,6 +19,18 @@ Started Dec 20. The first Qwen 0.5B pilot rejected every proposal, including 64 
 
 **Exit criterion** A second person can reproduce the comparison and identify failures. Keep unresponsive models in the results, flag them and avoid attributing gains to personas when only the verifier works.
 
+## 1.5. Enterprise validation | In progress
+
+- [x] Lead with a single decision and a [92-second narrated experiment](spark43-review.mp4). Preserve the previous technical documentation in the [guide](GUIDE.md).
+- [x] Build an [offline Spark sign-off exercise](spark-signoff.html) from the recorded CSV. Compare stock and optimized Java across rollout scopes. Rehearse the [roundtable and take-home checklist](ROUNDTABLE.md).
+- [x] Prepare the [20-person feasibility pilot](PILOT.md), validate all schedules and test the scorer with simulated decisions only.
+- [ ] Obtain the appropriate review determination and consent materials before recruitment. Review the answer key independently. Then run the pilot and publish only authorized aggregates.
+- [ ] Run a sanitized shadow workload using a representative distribution, with real output parity, cost per completed job and rollback evidence. The current local Spark microbenchmark does not cover this.
+- [ ] Confirm direct review with verification on fresh cases and compare approved hosted models within a budget.
+- [ ] Check applicable outside-speaking requirements before committing to a public appearance.
+
+**Exit criterion** A reviewer can reproduce a decision, distinguish observed and simulated evidence, and inspect the human pilot findings and remaining risks. Revisit the interface plan before Phase 2.
+
 ## 2. Build the review interface | Dec 28, 2026 - Jan 10, 2027
 
 - [ ] Start with a Spark job that runs faster but drops records. Show the expected row count, observed count, cost and runtime next to the recommendation.
