@@ -22,12 +22,23 @@ Started Dec 20. The first Qwen 0.5B pilot rejected every proposal, including 64 
 ## 1.5. Enterprise validation | In progress
 
 - [x] Lead with a single decision and a [92-second narrated experiment](spark43-review.mp4). Preserve the previous technical documentation in the [guide](GUIDE.md).
-- [x] Build an [offline Spark sign-off exercise](spark-signoff.html) from the recorded CSV. Compare stock and optimized Java across rollout scopes. Rehearse the [roundtable and take-home checklist](ROUNDTABLE.md).
+- [x] Build an [offline Spark sign-off exercise](spark-signoff.html) from the recorded CSV. Compare stock and optimized Java across rollout scopes. Prepare [40- and 25-minute roundtable plans](ROUNDTABLE.md) and a take-home checklist.
 - [x] Prepare the [20-person feasibility pilot](PILOT.md), validate all schedules and test the scorer with simulated decisions only.
+- [ ] Ask [two or three external testers](FEEDBACK.md) to try the sign-off exercise. Track usability fixes separately from research outcomes. Quote only with specific permission.
 - [ ] Obtain the appropriate review determination and consent materials before recruitment. Review the answer key independently. Then run the pilot and publish only authorized aggregates.
 - [ ] Run a sanitized shadow workload using a representative distribution, with real output parity, cost per completed job and rollback evidence. The current local Spark microbenchmark does not cover this.
 - [ ] Confirm direct review with verification on fresh cases and compare approved hosted models within a budget.
 - [ ] Check applicable outside-speaking requirements before committing to a public appearance.
+
+### January 2027 pilot targets
+
+| Target | Deliverable |
+|---|---|
+| Jan 4–8 | Confirm review requirements, data handling and consent materials. Independently audit the key. |
+| Jan 11–22 | If cleared, invite volunteers and run the eight-decision pilot. Keep demo testers separate from the participant pool. |
+| Jan 25–29 | Audit exports and report completion, paired differences in wrong approvals and valid holds, decision time and effort. Report inconclusive results as such. |
+
+These dates depend on review and recruitment. If delayed, present only the measured engineering and model results. Do not substitute informal reactions or simulated sessions for human outcomes.
 
 **Exit criterion** A reviewer can reproduce a decision, distinguish observed and simulated evidence, and inspect the human pilot findings and remaining risks. Revisit the interface plan before Phase 2.
 
