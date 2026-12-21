@@ -12,6 +12,32 @@ When an agent says “done,” what should you check before acting? Pick a decis
 
 Enter your own aggregate values or use the fictional examples. **Save decision note** records the inputs, checks, next action and your reason locally. **Get CLI plan** exports a two-step template for the workflow below. Review it before starting. It contains questions only, so attach sanitized evidence separately. The worksheet uses fixed checks. It never sends data to an AI service or executes the proposed action.
 
+## Can milestone reviews reduce the cognitive burden of supervising AI agents?
+
+[Read the working paper](Cognitive-Burden.pdf) · [Download the benchmarks](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/Cognitive-Burden-Benchmarks.zip) · [Overleaf source](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/Cognitive-Burden-Overleaf.zip)
+
+What if an agent quotes the right numbers but compares the wrong days? On January 9, 2011, there were 822 bike rentals, up from 801 the previous Sunday and down from 959 the day before. Both statements are true. Only one answers a question about weekly growth.
+
+| Test | Observed result |
+|---|---|
+| Reading volume across six fictional tasks | The original exchanges totaled 324 words. Adding summaries and reviewers raised that to 603. Removing repeated goals brought it down to 492. |
+| Changing the baseline on 808 inputs | 267 of 724 rental comparisons and 33 of 84 Spark comparisons reversed direction. |
+| Checking 808 controls and 808 substitutions | With passing scores and valid quotes, the review gate held none. Recomputing the intended comparison caught all 300 reversals. The other 508 substitutions gave the same answer. |
+
+These are scripted software tests on recorded data. The arithmetic check receives the intended baseline and a structured answer. **Whether the review reduces human effort is still open.** No participant results are reported.
+
+To reproduce the results, unzip the benchmark archive and run these commands inside its **bench** folder with Python 3.10 or newer. They run offline and regenerate the two CSV reports.
+
+~~~sh
+python benchmark.py
+python mutations.py
+python gate_study.py
+~~~
+
+The rental data come from [Hadi Fanaee-T, UCI Bike Sharing](https://doi.org/10.24432/C5W894) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Spark run](https://github.com/knkarthik01/milestone-personas/actions/runs/50670675426) supplied the timing rows.
+
+[Download the practice session](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/handoff-practice.html) and open it locally with code P01. Try six handoffs with a short interruption and optional effort ratings. Responses stay on your device. Keep any exported files private.
+
 ## Evidence from a working system
 
 **[Watch the Spark 4.3 experiment](https://github.com/knkarthik01/milestone-personas/raw/refs/heads/main/spark43-review.mp4)** · [Results and reproduction](SPARK43.md) · [Captions](spark43-review.srt)

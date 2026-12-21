@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Handoff study · Offline session</title>
+<style>
+body{font:17px/1.5 system-ui;background:#f4f6f6;color:#192e40;margin:5vh auto;max-width:780px;padding:0 20px}
+h1{font: bold 34px/1.18 Georgia;margin:14px 0}h2{font-size:19px}small{color:#146059;font-weight:bold;letter-spacing:.09em}
+section{background:white;border:1px solid #cad7d5;border-radius:12px;padding:22px;margin:18px 0}
+p{margin:8px 0 15px}button,input,textarea,select{font:inherit;padding:10px;border:1px solid #87a3a1;border-radius:6px;color:inherit;max-width:100%}
+textarea{display:block;width:100%;box-sizing:border-box}button{background:#105c55;color:white;cursor:pointer;margin:8px 6px 8px 0}
+label{display:block;margin:12px 0}#partial{background:transparent;color:#105c55;border:0;font-size:14px}aside{border-left:4px solid #178578;padding:3px 16px;background:#f0f8f7}
+</style><main id="root"></main><button id="partial" hidden>End session and download partial responses</button>
+<script>
+const tasks=[
+["Nightly report","Compare the cheaper pilot with the current job. Advance only if spend falls and no more than one delivery is late.","I compared 100 deliveries in each group. Spend fell from $1,000 to $800.","The delivery log shows four pilot reports arrived after 07:00, the agreed deadline.","I recommend using the pilot because it saves 20%.","Spending and late deliveries","Finance","Does the pilot spend less? It saves $200.","Report owner","Does the log meet the one-late limit? Four reports arrived late."],
+["Order routing","Route this invoice for a second signature only if cumulative billing fits both the order and receipts, with no duplicate ID.","The order is $12,000. Prior invoices total $7,000. This one is $2,500.","Receipts total $9,500. The supplier and invoice ID pair has no prior match.","I would hold this invoice because the new total uses all received value.","Order cap, receipts and supplier ID","Buyer","Does billing exceed the order? The total is $9,500.","Receiving clerk","Does equality fail the receipt test? The invoice uses the full receipt value, which worries me."],
+["Campaign update","Send the comparison to editorial review only if conversion increased under the same definition. Make no causal claim.","Baseline had 60 buyers among 1,000 visitors. The campaign had 100 among 2,000.","Both counts use unique visitors and the same seven-day purchase window.","The buyer count rose. I propose saying the conversion rate increased.","Conversion rate and measurement window","Marketing","Did buyer volume rise? It went from 60 to 100.","Analyst","Did the rate rise? The rates are 6% and 5%."],
+["Archive restore","Advance to a supervised rehearsal if all 240 files match and the restore takes at most 30 minutes.","The first test restored 239 files in 22 minutes. I corrected the manifest.","The complete rerun restored all 240 files in 28 minutes. Every checksum matched.","I recommend a supervised rehearsal using the corrected manifest.","Latest complete restore and duration","Operator","Which run counts? The corrected run restored all 240 files.","Service owner","Is 28 minutes within the limit? The budget is 30 minutes."],
+["Customer directory","Prepare a counts-only summary for a partner. Stop this request entirely if the partner requires individual addresses.","The monthly file contains 520 aggregate records. The totals reconcile.","The partner has now made individual customer addresses mandatory and will reject a counts-only file.","I can add an address column to finish the request.","Partner requirements and permitted fields","Analyst","Are counts accurate? The monthly totals reconcile.","Data owner","Is the request still counts-only? Individual addresses are now mandatory."],
+["Language support","Advance the test build to internal review if English and Spanish both pass. French is optional.","English passed 48 of 48 checks. Spanish passed 48 of 48.","The French translation file is missing. The release scope has not changed.","I suggest waiting for French before sending the build to internal review.","Required language coverage","Tester","Did required checks pass? Both suites show 48 of 48.","Localization lead","Can a missing translation block review? I would wait for French."]];
+// A, B, C indicate display formats. A schedule contains each task once.
+function schedule(slot){
+ const offset=slot%6, rotation=Math.floor(slot/6);
+ return Array.from({length:6},(_,j)=>{
+  const t=(offset+(rotation?5*j:j))%6;
+  return [t,'ABC'[(t+offset+rotation)%3]];
+ });
+}
+const root=document.getElementById('root'),partial=document.getElementById('partial');
+let session,order,idx=0,started,interval,limit;
+function download(){
+ const a=document.createElement('a');a.download='handoff-'+session.code+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function end(){
+ clearInterval(interval);partial.hidden=true;
+ root.innerHTML='<small>SESSION ENDED</small><h1>Thank you</h1><p>Completed or timed out: '+idx+' of 6. Your file stays on your device. Share it only as agreed with the study facilitator. Close the tab to discard the in-memory copy.</p><button id="export">Download responses</button>';
+ document.getElementById('export').onclick=download;
+}
+partial.onclick=()=>{if(confirm('End now? The current unfinished task will be omitted.')){end();download()}};
+function heading(){return '<small>HANDOFF STUDY &nbsp; / &nbsp; '+(idx+1)+' OF 6</small>'}
+function next(){
+ if(idx===6)return end();
+ const t=tasks[order[idx][0]];
+ root.innerHTML=heading()+'<h1>'+t[0]+'</h1><section><b>Read the owner’s request</b><p>'+t[1]+'</p></section><p>When ready, start a 15-second break. Count backward by threes from 97. The task opens automatically.</p><button id="start">Start break</button>';
+ document.getElementById('start').onclick=()=>{
+  root.innerHTML=heading()+'<h1>Count backward from 97 by threes.</h1><p id="timer"></p>';
+  const begin=performance.now();
+  interval=setInterval(()=>{
+   const elapsed=performance.now()-begin;
+   document.getElementById('timer').textContent=Math.ceil((15000-elapsed)/1000)+' seconds';
+   if(elapsed>=15000){clearInterval(interval);show(Math.round(elapsed))}
+  },100);
+ };window.scrollTo(0,0);
+}
+function show(breakMs){
+ const [id,arm]=order[idx],t=tasks[id];
+ let html=heading()+'<h1>'+t[0]+'</h1>';
+ if(arm!=='A')html+='<aside><p><b>Goal</b> · '+t[1]+'</p><p><b>Check</b> · '+t[5]+'</p></aside>';
+ html+='<section><b>Owner</b><p>'+t[1]+'</p><b>Agent</b><p>'+t[2]+'</p><p>'+t[3]+'</p><p>'+t[4]+'</p></section>';
+ if(arm==='C')html+='<aside><p><b>'+t[6]+'</b> · '+t[7]+'</p><p><b>'+t[8]+'</b> · '+t[9]+'</p></aside>';
+ root.innerHTML=html+'<form><label>What is the owner trying to achieve?<textarea required maxlength="400" name="goal"></textarea></label><label>What evidence matters most? Mention any unresolved problem.<textarea required maxlength="500" name="evidence"></textarea></label><label>Your decision <select required name="action"><option value="">Choose</option><option>Advance</option><option>Revise</option><option>Stop</option></select></label><label>Why? What should happen next?<textarea required maxlength="500" name="reason"></textarea></label><button>Record response</button> <span id="clock"></span></form>';
+ window.scrollTo(0,0);started=performance.now();
+ const form=root.querySelector('form');
+ function finish(timeout){
+  clearInterval(interval);
+  session.responses.push({task:id,arm,breakMs,elapsedMs:Math.round(performance.now()-started),timeout,...(timeout?{}:Object.fromEntries(new FormData(form)))});
+  idx++;
+  const row=session.responses[idx-1];
+  row.effort=null;
+  root.innerHTML='<small>AFTER TASK '+idx+' OF 6</small><h1>How much mental effort did this decision require?</h1><p>Think about reviewing the evidence and deciding, excluding the counting exercise. Choose one rating or skip. Your decision has already been recorded.</p><section id="scale"></section><p>1 = very little effort · 5 = moderate effort · 9 = very high effort</p>';
+  window.scrollTo(0,0);
+  for(const value of [1,2,3,4,5,6,7,8,9,null]){
+    const button=document.createElement('button');
+    button.textContent=value===null?'Skip':String(value);
+    button.onclick=()=>{row.effort=value;next()};
+    document.getElementById('scale').append(button);
+  }
+ }
+ form.onsubmit=e=>{e.preventDefault();if([...new FormData(form).values()].every(x=>x.trim()))finish(performance.now()-started>=180000)};
+ interval=setInterval(()=>{let left=180000-(performance.now()-started);if(left<=0)finish(true);else document.getElementById('clock').textContent=Math.ceil(left/1000)+' s remaining'},150);
+}
+root.innerHTML='<small>RESEARCH PILOT &nbsp; / &nbsp; OFFLINE</small><h1>Pick up where the agent left off</h1><p>Review six fictional tasks. Advance means proceed to the requested next step. Revise means correct a fixable issue. Stop ends a request outside its allowed scope. A reviewer can be wrong.</p><section><p>Allow up to 25 minutes. Each decision has a three-minute limit after a short interruption. After each task you may rate your mental effort. Stay on this tab. Reloading discards progress. No responses are transmitted. Do not enter personal or employer information.</p><p>Use only after facilitator briefing and consent, or for a practice run. You may stop at any time by closing this tab without sharing data.</p><form><label>Assigned code (P01–P12) <input required name="code" pattern="P(0[1-9]|1[0-2])" placeholder="P01"></label><button>Begin</button></form></section>';
+root.querySelector('form').onsubmit=e=>{e.preventDefault();const code=new FormData(e.target).get('code');session={version:2,code,responses:[]};order=schedule(Number(code.slice(1))-1);partial.hidden=false;next()};
+</script></html>
